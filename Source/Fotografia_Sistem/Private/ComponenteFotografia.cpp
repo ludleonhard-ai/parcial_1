@@ -60,7 +60,14 @@ void UComponenteFotografia::SacarFoto()
 
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Evidencia fotografiada"));
+		const FString Mensaje = FString::Printf(
+			TEXT("Evidencia fotografiada: %s | Descripcion: %s | Valor: %d"),
+			*Datos.DisplayName.ToString(),
+			*Datos.Description.ToString(),
+			Datos.EvidenceValue
+		);
+
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, Mensaje);
 	}
 }
 
